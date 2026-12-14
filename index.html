@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>聽見不同 · 聽力損失模擬工作室</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brandmark" aria-hidden="true">▂▆▃█▅</span> 聽見不同 <span class="brand-sub">HEARING STUDIO</span></a><button id="openHelp" class="help-link" aria-haspopup="dialog" aria-controls="helpDialog">使用說明</button></header>
+<main>
+<section class="intro"><div><div class="eyebrow">聲音體驗 / HEARING LOSS SIMULATOR</div><h1>同一段聲音，不同的聽覺。</h1><p>組合日常聲音、調整聽損頻帶，聆聽差異，保存你的模擬。</p></div><div class="header-credits" aria-label="製作與顧問"><div class="credit-column"><strong>開發製作</strong><a class="credit-link" href="https://www.facebook.com/liu.chunjung?locale=zh_TW" target="_blank" rel="noopener noreferrer">劉俊榮 ↗</a></div><div class="credit-column"><strong>核心顧問與策略指導</strong><div class="consultant-links"><a class="credit-link" href="https://www.facebook.com/atan.liu.5?locale=zh_TW" target="_blank" rel="noopener noreferrer">劉秀丹 ↗</a><a class="credit-link" href="https://www.facebook.com/profile.php?id=100093573392167#" target="_blank" rel="noopener noreferrer">聽見心聲 ↗</a></div><div class="consultant-links"><a class="credit-link" href="https://www.facebook.com/AMillie66?locale=zh_TW" target="_blank" rel="noopener noreferrer">劉家瑜 ↗</a><a class="credit-link" href="https://github.com/amy95031" target="_blank" rel="noopener noreferrer">CY.Liu ↗</a></div></div></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<div class="workspace">
+<div class="main-column">
+<section class="panel sources-panel"><div class="section-heading"><div><span class="step">01</span><h2>選擇聲音</h2></div><span class="micro" id="soundSummary">人聲 · 日常背景 · 可匯入自己的音檔</span></div>
+<div class="source-grid">
+<article class="source-card foreground" id="trackCard0"><div class="track-head"><span class="track-dot"></span><h3>關注話語</h3><span class="micro">請選擇主要聆聽的聲音</span></div><label class="sr-only" for="sound0">關注話語</label><select id="sound0"></select><div class="file-actions"><button id="upload0">＋ 匯入音檔</button><button id="record0" title="使用麥克風錄音">● 錄音</button><input hidden type="file" id="file0" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.webm"></div><p class="hint import-hint">WAV、MP3、FLAC等格式，限64 MB、10 分鐘。</p><div class="wavebox"><canvas id="wave0" width="600" height="150" aria-label="關注話語動態頻譜"></canvas></div><div class="track-meta" id="meta0">尚未載入</div><label class="range-label" for="gain0">音軌音量 <output id="gainValue0">−6 dB</output></label><input type="range" id="gain0" min="-40" max="6" value="-6" step="1"><label class="check"><input id="mute0" type="checkbox"> 靜音此音軌</label></article>
+<article class="source-card background" id="trackCard1"><div class="track-head"><span class="track-dot"></span><h3>背景噪音</h3><span class="micro">請選擇環境的干擾聲</span></div><label class="sr-only" for="sound1">背景噪音</label><div class="background-select-wrap"><select id="sound1" aria-describedby="backgroundSelection"></select><span id="backgroundSelection" class="background-selection" hidden></span></div><div class="background-actions"><button id="customBackground" class="custom-background" aria-expanded="false" aria-controls="crowdComposer">自訂背景</button><div class="background-import"><div class="file-actions"><button id="upload1">＋ 匯入音檔</button><button id="record1" title="使用麥克風錄音">● 錄音</button><input hidden type="file" id="file1" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.webm"></div><p class="hint import-hint">WAV、MP3、FLAC等格式，限64 MB、10 分鐘。</p></div></div>
+<div id="crowdComposer" class="crowd-composer" hidden>
+<div class="background-tabs" role="group" aria-label="自訂背景類型"><button id="backgroundPeople" aria-pressed="true" class="selected">人聲</button><button id="backgroundEnvironment" aria-pressed="false">環境聲</button></div>
+<div id="peopleSettings"><label for="conversationTopic">談話情境</label><select id="conversationTopic"></select><div class="people-counts">
+<label>男生<input id="mix_men" type="number" min="0" max="4" value="2" step="1"></label>
+<label>女生<input id="mix_women" type="number" min="0" max="4" value="2" step="1"></label>
+<label>小男孩<input id="mix_boys" type="number" min="0" max="4" value="0" step="1"></label>
+<label>小女孩<input id="mix_girls" type="number" min="0" max="4" value="0" step="1"></label>
+</div></div>
+<div id="environmentSettings" hidden><label for="mix_environmentId">加入生活環境</label><select id="mix_environmentId"></select></div>
+</div><div class="wavebox"><canvas id="wave1" width="600" height="150" aria-label="背景噪音動態頻譜"></canvas></div><div class="track-meta" id="meta1">未使用背景噪音</div><label class="range-label" for="gain1">音軌音量 <output id="gainValue1">−18 dB</output></label><input type="range" id="gain1" min="-40" max="6" value="-18" step="1"><label class="check"><input id="mute1" type="checkbox"> 靜音此音軌</label></article>
+</div></section>
+<section class="panel loss-panel"><div class="section-heading"><div><span class="step">02</span><h2>設定聽損</h2></div><span class="micro" id="profileDescription">500、1000、2000、4000 Hz平均聽閾：—</span></div>
+<div class="loss-layout"><div class="loss-visual">
+
+<div class="curve-heading"><span>各頻率聽閾 <span class="muted">/ dB HL</span></span><span class="curve-key"><i></i> 模擬設定 <b></b> 無聽損基準 <svg class="limit-key" width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><line class="threshold-limit-stroke" x1="0" y1="4" x2="22" y2="4"/></svg> 聽閾上限</span></div><svg id="audiogram" viewBox="0 0 860 190" preserveAspectRatio="none" role="img" aria-label="各頻率聽閾與上限"></svg>
+<div id="bands" class="bands"></div><div class="band-footer"><span>低頻</span><span>頻率（Hz）</span><span>高頻</span></div><div class="threshold-actions"><button id="estimateMissing" class="estimate-missing" type="button">未填頻率閾值以左右頻率估算</button><button id="resetThresholds" class="estimate-missing" type="button">所有頻率重置歸零</button></div>
+</div><aside class="loss-controls" aria-label="進階聽損設定"><div class="loss-mode-buttons" role="group" aria-label="自訂與推估"><button data-preset="manual" aria-controls="manualPanel">自訂頻帶</button><button data-preset="prediction" aria-controls="predictionPanel">年齡與噪音暴露</button></div>
+<p id="lossControlHint" class="hint">選擇「自訂頻帶」填寫各頻率聽閾，或依年齡與噪音暴露設定推估。</p>
+<div id="manualPanel" class="manual-panel" hidden><h3>各頻率聽閾</h3><p class="hint">填入已有的聽閾（dB HL）；未測頻率保留空白。空白處將依左右最近已填頻率估算，只有單側數值時沿用最近值；超過上限時採上限值。</p><div id="thresholdFields" class="threshold-fields"></div></div>
+<div id="predictionPanel" hidden class="prediction-panel"><p class="hint">依年齡與噪音暴露條件推估聽損，供比較與體驗，不是個人的聽力診斷。</p><div class="prediction-grid"><label>年齡（歲）<input type="number" id="age" min="20" max="80" value="55"></label><label>性別<select id="sex"><option value="male">男性</option><option value="female">女性</option></select></label><label>暴露年數<input type="number" id="years" min="0" max="40" value="25"></label><label>暴露音量（dBA）<input type="number" id="level" min="75" max="100" value="95"></label><label>人口分位數<select id="fractile"><option>0.1</option><option>0.25</option><option selected>0.5</option><option>0.75</option><option>0.9</option></select></label></div><div class="inline-checks"><label class="check"><input type="checkbox" id="includeAge" checked> 納入年齡</label><label class="check"><input type="checkbox" id="includeNoise" checked> 納入噪音暴露</label><span class="hint">較小分位數代表較大的預估損失。</span></div></div>
+</aside></div></section>
+</div>
+<aside class="side-column">
+<section class="panel listen-panel"><div class="section-heading"><div><span class="step">03</span><h2>聆聽與比較</h2></div></div><div class="listening-icon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="mode-caption" id="modeCaption">模擬聽損</div><div class="ab-toggle" role="group" aria-label="試聽比較"><button id="listenOriginal" aria-pressed="false">A 原始混音</button><button id="listenSimulated" class="selected" aria-pressed="true">B 模擬聽損</button></div><div class="transport"><button id="play" class="primary play">▶ 開始試聽</button><button id="stop" title="停止並回到開頭" aria-label="停止並回到開頭">■</button></div><label class="sr-only" for="seek">播放進度</label><input type="range" id="seek" min="0" max="30" value="0" step="0.01"><div class="time-row"><span id="elapsed">00:00</span><span id="totalTime">00:30</span></div><label class="check"><input id="loop" type="checkbox" checked> 重複音源以填滿設定長度</label><div class="divider"></div><label class="range-label" for="master">總輸出音量 <output id="masterValue">−6 dB</output></label><input id="master" type="range" min="-40" max="0" value="-6" step="1"><div class="meter"><div id="meterFill"></div></div><div class="meter-label"><span>輸出峰值</span><span id="peak">— dBFS</span></div><p class="hint">由低音量開始聆聽。A / B 保留相同音量設定，方便比較。</p></section>
+<section class="panel export-panel"><div class="section-heading"><div><span class="step">04</span><h2>下載模擬結果</h2></div></div><label for="filename">檔案名稱</label><input id="filename" type="text" maxlength="80" value="聽損模擬"><div class="export-grid"><label>長度（秒）<input type="number" id="duration" value="30" min="1" max="120" step="1"></label><label>取樣率<select id="sampleRate"><option value="48000">48,000 Hz</option><option value="44100">44,100 Hz</option></select></label></div><div class="export-spec"><span>WAV · 16-bit · 立體聲</span><span id="fileSize">約 5.5 MB</span></div><button id="exportSimulated" class="primary export-btn">↓ 下載模擬音檔</button><button id="exportOriginal" class="wide">↓ 下載原始混音作比較</button><p class="hint">輸出從音源開頭開始，含混音與總音量設定。</p></section>
+</aside>
+</div>
+<footer><div><div class="about-heading"><strong>關於這個模擬器</strong><span class="edition">WEB EDITION · 1.0</span></div><p>參考 NIOSH HLSim等網頁修改，用於教學與體驗，不等同完整重現聽力損失，也不能取代聽力檢查。</p></div><div class="usage-counter"><span>累計瀏覽次數</span><strong id="visitCount" aria-live="polite">尚未啟用</strong></div></footer>
+</main>
+<dialog id="recordDialog"><h2>錄製自己的聲音</h2><p id="recordStatus">準備錄音…</p><p class="hint">錄音最多 120 秒，僅保留在這台電腦。</p><div class="dialog-actions"><button id="cancelRecord">取消</button><button id="finishRecord" class="primary">停止並使用錄音</button></div></dialog>
+<dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="help-heading"><h2 id="helpTitle">使用說明</h2><button id="closeHelp" aria-label="關閉使用說明">關閉 ✕</button></div><div id="helpContent"><!-- USAGE_GUIDE_START -->
+<h3>1 選擇聲音</h3>
+<ul>
+<li>在「關注話語」選擇主要聆聽的人聲，在「背景噪音」選擇情境；不需要背景時選「不使用此音軌」。</li>
+<li>按「自訂背景」，選「人聲」後設定談話情境與人數，或選「環境聲」後選擇生活環境。</li>
+<li>按「匯入音檔」選擇自己的音檔，或按「錄音」錄製話語，再按「停止並使用錄音」。</li>
+<li>用兩條音軌的音量拉桿調整主要話語與背景噪音的訊噪比：提高話語或降低背景，訊噪比增加；反向調整則降低。可先將話語設為 0 dB、背景設為 −10 dB，再逐步提高背景，比較辨聽難度。</li>
+</ul>
+<h3>2 設定聽損</h3>
+<ul>
+<li>按「自訂頻帶」填入手邊的各頻率聽閾（dB HL），或移動相應拉桿。沒有數值的頻率請保留空白；刪除已填數值可恢復空白。</li>
+<li>未填的中間頻率會依左右最近已填頻率，按頻率距離估算。例如 1000 Hz 填 30、2000 Hz 填 50，1500 Hz 會估算為 40 dB HL。只有單側有數值時沿用最近值；超過該頻率上限時採上限值。完全未填時須先填至少一個數值。</li>
+<li>右上方顯示 500、1000、2000、4000 Hz 的平均聽閾，包含估算值。</li>
+<li>也可選「年齡與噪音暴露」，填寫年齡、性別、暴露年數與音量，並選擇是否納入年齡與噪音暴露。</li>
+<li>「人口分位數」可先選 0.5，代表模型中的中間程度；選較小值會推估較大聽損，較大值則較小。可切換數值比較。</li>
+</ul>
+<h3>3 聆聽與比較</h3>
+<p>按「開始試聽」，切換「A 原始混音」與「B 模擬聽損」比較。由低音量開始，用「總輸出音量」調整大小；比較時保持相同音量設定。播放時可查看兩條音軌的動態頻譜；按暫停或停止即可結束試聽。</p>
+<h3>4 下載模擬結果</h3>
+<p>輸入檔案名稱、長度與取樣率，按「下載模擬音檔」保存 WAV。也可按「下載原始混音作比較」保存未套用聽損的版本。</p>
+<h3>範例：在餐廳中聽兩個人對話</h3>
+<ol>
+<li>關注話語選「一位男生與一位女生對話」，背景噪音選「餐廳情境」。</li>
+<li>話語音軌設為 0 dB、背景設為 −10 dB，再提高背景音量，體驗訊噪比降低時的差異。</li>
+<li>在「自訂頻帶」填入手邊的聽閾。例如 500、1000、2000、4000 Hz 分別填 30、30、50、60，其餘留白。</li>
+<li>按「開始試聽」，閱讀並確認未填頻率的估算提醒，再交替比較 A／B。</li>
+<li>將長度設為 30 秒，按「下載模擬音檔」。</li>
+</ol>
+
+<!-- USAGE_GUIDE_END --></div></dialog>
+<noscript>請在 Chrome 或 Edge 啟用 JavaScript 後開啟此檔案。</noscript>
+<script src="sound-library.js"></script><script src="environment-recordings.js"></script><script src="people-voice-sources.js"></script><script src="taiwan-voices.js"></script><script src="environment-sounds.js"></script><script src="audio-engine.js"></script><script src="prediction.js"></script><script src="scene-bank.js"></script><script src="scene-speech.js"></script><script src="sound-normalizer.js"></script><script src="live-spectrum.js"></script><script src="usage-analytics.js"></script><script src="app.js"></script>
+</body></html>
